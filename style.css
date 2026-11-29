@@ -31,6 +31,7 @@ body {
 }
 
 .header-inner {
+  position: relative;
   padding-block: 0.65rem;
 }
 
@@ -116,6 +117,27 @@ h3 {
 }
 
 .action:hover { text-decoration: underline; }
+
+.site-header .instagram-link {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0;
+  padding: 0.35rem 0.65rem;
+  border-color: #8796bf;
+  background: transparent;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.instagram-link svg {
+  padding: 2px;
+  border-radius: 0.35rem;
+  background: radial-gradient(circle at 28% 100%, #ffdc80, #f77737 27%, #e1306c 52%, #833ab4 76%, #405de6);
+}
+
+@media (max-width: 52rem) {
+  .header-inner { padding-block-start: 3.4rem; }
+}
 
 :focus-visible {
   outline: 3px solid var(--accent);
