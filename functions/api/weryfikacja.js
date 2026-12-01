@@ -33,6 +33,10 @@ function collectSources(parts) {
   return [...sources.values()].slice(0, 8);
 }
 
+export function onRequestGet() {
+  return json({ message: 'Funkcja weryfikacji jest wdrożona. Aby sprawdzić informację, użyj formularza.' });
+}
+
 export async function onRequestPost({ request, env }) {
   if (request.headers.get('Origin') !== new URL(request.url).origin) {
     return json({ error: 'Wyślij twierdzenie z formularza Jazdy Próbnej.' }, 403);
@@ -76,7 +80,16 @@ export async function onRequestPost({ request, env }) {
       })
     });
 
-    if (!response.ok) return json({ error: 'Usługa wyszukiwania jest chwilowo niedostępna.' }, 502);
+    if (!response.ok) {
+      console.warn('OpenAI Responses API HTTP', response.status);
+      if (response.status === 401 || response.status === 403) {
+        return json({ error: 'OpenAI odrzuciło klucz API lub jego uprawnienia.' }, 502);
+      }
+      if (response.status === 429) {
+        return json({ error: 'OpenAI zwróciło limit zapytań lub środków (HTTP 429).' }, 502);
+      }
+      return json({ error: `Usługa wyszukiwania zwróciła błąd HTTP ${response.status}.` }, 502);
+    }
     const data = await response.json();
     if (data.status !== 'completed') {
       return json({ error: 'Weryfikacja nie zakończyła się. Spróbuj ponownie później.' }, 502);

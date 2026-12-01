@@ -27,6 +27,13 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify({ claim: statement }),
       signal: AbortSignal.timeout(35000)
     });
+    if (!response.headers.get('Content-Type')?.includes('application/json')) {
+      status.textContent = response.status === 404 || response.status === 405
+        ? `Funkcja weryfikacji jest niedostępna na tym wdrożeniu (HTTP ${response.status}).`
+        : `Serwer nie zwrócił wyniku weryfikacji (HTTP ${response.status}).`;
+      return;
+    }
+
     const data = await response.json();
     if (!response.ok) {
       status.textContent = data.error || 'Weryfikacja jest chwilowo niedostępna.';
@@ -46,8 +53,10 @@ form.addEventListener('submit', async event => {
     sources.hidden = links.childElementCount === 0;
     result.hidden = false;
     status.textContent = 'Ocena gotowa. Porównaj uzasadnienie z podanymi źródłami.';
-  } catch {
-    status.textContent = 'Weryfikacja jest chwilowo niedostępna. Spróbuj ponownie później.';
+  } catch (error) {
+    status.textContent = error.name === 'TimeoutError'
+      ? 'Przekroczono czas oczekiwania na odpowiedź. Spróbuj ponownie.'
+      : 'Przeglądarka nie mogła odczytać odpowiedzi serwera weryfikacji.';
   } finally {
     button.disabled = false;
   }
