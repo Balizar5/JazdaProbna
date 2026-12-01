@@ -19,13 +19,15 @@ form.addEventListener('submit', async event => {
 
   button.disabled = true;
   status.textContent = 'Szukam źródeł i sprawdzam twierdzenie…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 35000);
 
   try {
     const response = await fetch('/api/weryfikacja', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ claim: statement }),
-      signal: AbortSignal.timeout(35000)
+      signal: controller.signal
     });
     if (!response.headers.get('Content-Type')?.includes('application/json')) {
       status.textContent = response.status === 404 || response.status === 405
@@ -53,11 +55,15 @@ form.addEventListener('submit', async event => {
     sources.hidden = links.childElementCount === 0;
     result.hidden = false;
     status.textContent = 'Ocena gotowa. Porównaj uzasadnienie z podanymi źródłami.';
-  } catch (error) {
-    status.textContent = error.name === 'TimeoutError'
+  } catch {
+    status.textContent = controller.signal.aborted
       ? 'Przekroczono czas oczekiwania na odpowiedź. Spróbuj ponownie.'
       : 'Przeglądarka nie mogła odczytać odpowiedzi serwera weryfikacji.';
   } finally {
+    clearTimeout(timeout);
     button.disabled = false;
   }
 });
+
+status.textContent = '';
+button.disabled = false;
