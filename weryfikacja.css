@@ -1,0 +1,28 @@
+.check-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.check-form label { font-weight: 700; }
+
+.check-form textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.check-form .action { justify-self: start; cursor: pointer; }
+.check-form .action:disabled { opacity: 0.65; cursor: wait; }
+
+.check-result {
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.check-result a { color: #1746a2; }

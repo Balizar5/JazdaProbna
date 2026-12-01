@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prawda czy fake news? | Jazda Próbna</title>
+  <link rel="icon" href="logo-przezroczyste.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="weryfikacja.css">
+  <script src="weryfikacja.js" defer></script>
+</head>
+<body>
+  <header class="detail-header">
+    <div class="container detail-nav">
+      <a class="detail-brand" href="./"><img src="logo-przezroczyste.svg" alt="" width="54" height="51"> Jazda Próbna</a>
+      <a href="./#tematy">Wróć do tematów</a>
+    </div>
+  </header>
+  <main>
+    <section class="detail-band" aria-labelledby="detail-title">
+      <div class="container">
+        <h1 id="detail-title">Prawda czy fake news?</h1>
+        <p>Sprawdź, co o danej informacji mówią dane urzędowe i publikacje naukowe.</p>
+      </div>
+    </section>
+    <section class="container detail-copy" aria-labelledby="check-title">
+      <h2 id="check-title">Sprawdź informację</h2>
+      <form id="claim-form" class="check-form" novalidate>
+        <label for="claim">Twierdzenie do sprawdzenia</label>
+        <textarea id="claim" name="claim" rows="4" minlength="10" maxlength="500" required aria-describedby="claim-help" placeholder="Np. Ośmiornice mają trzy serca."></textarea>
+        <small id="claim-help">Wpisz jedno twierdzenie (10–500 znaków). Treść jest wysyłana do usługi wyszukiwania z AI. Pomiń dane osobowe.</small>
+        <button class="action" type="submit">Sprawdź informację</button>
+      </form>
+      <p id="check-status" role="status"></p>
+      <section id="check-result" class="check-result" aria-labelledby="check-verdict" hidden>
+        <h3 id="check-verdict"></h3>
+        <p id="check-explanation"></p>
+        <div id="check-sources" hidden>
+          <h4>Źródła do samodzielnego sprawdzenia</h4>
+          <ul id="check-links"></ul>
+        </div>
+      </section>
+      <noscript><p>Do wysłania twierdzenia potrzebny jest JavaScript.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
