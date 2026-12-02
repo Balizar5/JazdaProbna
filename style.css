@@ -177,6 +177,10 @@ h2 {
   padding: 1.25rem;
 }
 
+.topic-grid > .topic:nth-child(-n+3) {
+  border-width: 5px;
+}
+
 .icon {
   display: grid;
   grid-area: 1 / 3;
