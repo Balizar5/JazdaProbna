@@ -224,8 +224,12 @@ h2 {
 }
 
 .topic-grid > .topic:nth-child(-n+3) {
-  border-width: 5px;
+  border-width: 6px;
 }
+
+.topic-grid > .topic:nth-child(1) { border-color: #f6bf42; }
+.topic-grid > .topic:nth-child(2) { border-color: #793dc6; }
+.topic-grid > .topic:nth-child(3) { border-color: #2080f8; }
 
 .icon {
   display: grid;
