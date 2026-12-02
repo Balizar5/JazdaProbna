@@ -319,6 +319,8 @@ h2 {
   background: var(--surface);
 }
 
+.recommendation + .recommendation { margin-top: 1.25rem; }
+
 .recommendation img {
   grid-area: 1 / 1 / 3;
   width: 100%;
