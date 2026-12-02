@@ -75,7 +75,7 @@ body {
 }
 
 .hero {
-  padding-block: clamp(3rem, 8vw, 6.5rem);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(2.5rem, 6vw, 4.5rem);
   border-bottom: 1px solid var(--border);
   text-align: center;
 }
@@ -130,6 +130,32 @@ h3 {
   color: var(--muted);
   font-size: clamp(1.05rem, 1.8vw, 1.2rem);
 }
+
+.hero-bubble {
+  position: relative;
+  max-width: 62rem;
+  margin: 1.3rem auto 1.5rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #ccd7ef;
+  border-radius: 1.3rem;
+  background: var(--surface);
+}
+
+.hero-bubble::before {
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-start: calc(50% - 0.5rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top: 1px solid #ccd7ef;
+  border-left: 1px solid #ccd7ef;
+  background: var(--surface);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.hero-bubble p { margin: 0; }
+.hero-bubble p + p { margin-top: 0.65rem; }
 
 .action {
   display: inline-flex;
