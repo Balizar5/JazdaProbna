@@ -132,26 +132,12 @@ h3 {
 }
 
 .hero-bubble {
-  position: relative;
   max-width: 62rem;
   margin: 0 auto 1.5rem;
   padding: clamp(1rem, 3vw, 1.65rem);
   border: 1px solid #ccd7ef;
   border-radius: 1.3rem;
   background: var(--surface);
-}
-
-.hero-bubble::before {
-  position: absolute;
-  inset-block-start: -0.5rem;
-  inset-inline-start: calc(50% - 0.5rem);
-  width: 0.9rem;
-  height: 0.9rem;
-  border-top: 1px solid #ccd7ef;
-  border-left: 1px solid #ccd7ef;
-  background: var(--surface);
-  transform: rotate(45deg);
-  content: "";
 }
 
 .hero-bubble p { margin: 0; }
