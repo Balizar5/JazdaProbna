@@ -134,7 +134,7 @@ h3 {
 .hero-bubble {
   position: relative;
   max-width: 62rem;
-  margin: 1.3rem auto 1.5rem;
+  margin: 0 auto 1.5rem;
   padding: clamp(1rem, 3vw, 1.65rem);
   border: 1px solid #ccd7ef;
   border-radius: 1.3rem;
@@ -155,7 +155,6 @@ h3 {
 }
 
 .hero-bubble p { margin: 0; }
-.hero-bubble p + p { margin-top: 0.65rem; }
 
 .action {
   display: inline-flex;
