@@ -307,6 +307,19 @@ h2 {
 
 .detail-copy p { color: var(--muted); }
 
+.recommendation {
+  margin: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-inline-start-width: 5px;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.recommendation blockquote { margin: 0 0 1rem; }
+.recommendation blockquote p { margin: 0; font-size: 1.15rem; }
+.recommendation a { color: inherit; }
+
 @media (max-width: 48rem) {
   .detail-layout { grid-template-columns: 1fr; }
 }
