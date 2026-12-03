@@ -499,3 +499,12 @@ h2 {
 }
 
 .resource-grid p { margin: 0.35rem 0; }
+
+.topic-action {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
