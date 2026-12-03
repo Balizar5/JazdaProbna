@@ -280,7 +280,7 @@ h2 {
 .topic-app-logo {
   grid-area: 1 / 1;
   justify-self: center;
-  width: min(100%, 2.625rem);
+  width: var(--icon-size);
   height: auto;
 }
 
