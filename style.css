@@ -277,6 +277,13 @@ h2 {
   font-size: 2rem;
 }
 
+.topic-app-logo {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: min(100%, 2.625rem);
+  height: auto;
+}
+
 .topic h3 {
   grid-area: 1 / 2;
   font-size: 1.125em;
