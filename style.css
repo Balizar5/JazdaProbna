@@ -508,3 +508,72 @@ h2 {
   margin-top: 0.9rem;
   font-size: 0.9rem;
 }
+
+.topic-grid > .topic-discovery {
+  border: 6px solid #ec80aa;
+  background: #fff6fa;
+}
+
+.topic-discovery .icon {
+  background: #ffe4ef;
+}
+
+.discovery-hero {
+  border-bottom: 6px solid #ec80aa;
+}
+
+.discovery-hero .action {
+  border-color: #ffacd0;
+  background: #ffacd0;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.discovery-hero .action[hidden] {
+  display: none;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.discovery-card {
+  border: 2px solid #ec80aa;
+  border-radius: 1rem;
+  background: #fff6fa;
+}
+
+.discovery-card summary {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 1rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 7rem;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  list-style: none;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.discovery-card summary::-webkit-details-marker { display: none; }
+.discovery-card summary:hover { background: #ffe4ef; }
+.discovery-card summary:focus-visible { outline: 3px solid var(--navy); }
+
+.discovery-icon { font-size: 1.9rem; text-align: center; }
+.discovery-indicator::before { content: "+"; }
+.discovery-card[open] .discovery-indicator::before { content: "−"; }
+
+.discovery-answer {
+  padding: 1rem;
+  border-top: 1px solid #ec80aa;
+}
+
+.discovery-answer h3 { margin-bottom: 0.6rem; }
+.discovery-answer p { margin-bottom: 0.6rem; }
