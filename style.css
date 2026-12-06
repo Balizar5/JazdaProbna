@@ -193,7 +193,9 @@ h3 {
 .site-header :focus-visible { outline-color: #f6bf42; }
 
 .topics {
-  --topic-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  --topic-columns: minmax(0, 1fr);
+  --recommendations-border: #c96591;
+  --recommendations-background: #f7d8e6;
   padding-block: 0.75rem clamp(2rem, 5vw, 4rem);
 }
 
@@ -211,9 +213,9 @@ h3 {
   grid-column: -2 / -1;
   display: block;
   padding: 0.4rem 0.65rem;
-  border: 3px solid #c96591;
+  border: 3px solid var(--recommendations-border);
   border-radius: 0.3rem;
-  background: #f7d8e6;
+  background: var(--recommendations-background);
   color: var(--text);
   font-size: 0.875rem;
   line-height: 1.3;
@@ -229,7 +231,6 @@ h3 {
 }
 
 .recommendations-strip:hover strong { text-decoration: underline; }
-}
 
 h2 {
   margin-bottom: 1.25rem;
@@ -262,12 +263,37 @@ h2 {
   border-width: 6px;
 }
 
-.topic-grid > .topic:nth-child(1) { border-color: #f6bf42; }
+.topic-grid > .topic:nth-child(1) {
+  border-color: #f6bf42;
+  background: linear-gradient(135deg, #f3f9ff, #c7e1ff);
+}
 .topic-grid > .topic:nth-child(2) { border-color: #793dc6; }
 .topic-grid > .topic:nth-child(3) { border-color: #2080f8; }
 
 .topic-grid > .topic-impact { border: 6px solid #26945b; }
 .topic-grid > .topic-duel { border: 6px solid #dc4149; }
+
+.topic-grid > .topic-recommendations {
+  border-color: var(--recommendations-border);
+  background: var(--recommendations-background);
+}
+
+.topic-recommendations .icon { background: transparent; }
+
+@media (48rem < width < 64rem) {
+  .topics { --topic-columns: repeat(2, minmax(0, 1fr)); }
+
+  .topic-grid > .topic-recommendations {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .topics { --topic-columns: repeat(3, minmax(0, 1fr)); }
+  .topic-grid > .topic-recommendations { grid-column: 2; }
+}
 
 .icon {
   display: grid;
