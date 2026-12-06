@@ -267,7 +267,10 @@ h2 {
   border-color: #f6bf42;
   background: linear-gradient(135deg, #f3f9ff, #c7e1ff);
 }
-.topic-grid > .topic:nth-child(2) { border-color: #793dc6; }
+.topic-grid > .topic:nth-child(2) {
+  --accent: #793dc6;
+  border-color: var(--accent);
+}
 .topic-grid > .topic:nth-child(3) { border-color: #2080f8; }
 
 .topic-grid > .topic-impact { border: 6px solid #26945b; }
