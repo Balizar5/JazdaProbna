@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zgadnij kierunki studiów w pięciu pytaniach i rzuć znajomym wyzwanie.">
+  <title>Kierunkowy pojedynek | Jazda Próbna</title>
+  <link rel="icon" href="logo-przezroczyste.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=odkryj-kierunki">
+  <link rel="stylesheet" href="kierunkowy-pojedynek.css">
+  <script src="kierunkowy-pojedynek.js" defer></script>
+</head>
+<body>
+  <header class="detail-header">
+    <div class="container detail-nav">
+      <a class="detail-brand" href="./">
+        <img src="logo-przezroczyste.svg" alt="" width="54" height="51"> Jazda Próbna
+      </a>
+      <a href="./#tematy">Wróć do tematów</a>
+    </div>
+  </header>
+  <main>
+    <section class="detail-band" aria-labelledby="duel-title">
+      <div class="container">
+        <h1 id="duel-title">Kierunkowy pojedynek</h1>
+        <p>Zgadnij kierunek. Rzuć wyzwanie znajomym.</p>
+      </div>
+    </section>
+    <div class="container duel">
+      <noscript><p>Włącz JavaScript, aby zagrać.</p></noscript>
+      <section id="duel-start" class="duel-panel" hidden>
+        <h2 tabindex="-1">Gotowi do gry?</h2>
+        <p id="duel-challenge" hidden></p>
+        <p>Masz pięć pytań. Trafienie bez podpowiedzi daje 2 punkty, a z podpowiedzią 1 punkt. Zagraj bez logowania.</p>
+        <button class="action" id="duel-play" type="button">Rozpocznij rundę</button>
+      </section>
+      <section id="duel-game" class="duel-panel" hidden>
+        <p class="duel-progress"><span id="duel-progress"></span><span id="duel-points"></span></p>
+        <h2 id="duel-question" tabindex="-1"></h2>
+        <div id="duel-answers" class="duel-answers"></div>
+        <button class="duel-secondary" id="duel-hint-button" type="button">Pokaż podpowiedź</button>
+        <p id="duel-hint" class="duel-hint" aria-live="polite"></p>
+        <p id="duel-feedback" class="duel-feedback" role="status"></p>
+        <button class="action" id="duel-next" type="button" hidden>Dalej</button>
+      </section>
+      <section id="duel-result" class="duel-panel" hidden>
+        <h2 tabindex="-1">Twój wynik</h2>
+        <p id="duel-final-score" class="duel-final-score"></p>
+        <p id="duel-comparison"></p>
+        <p>Wyślij znajomemu link. Zobaczy te same pytania i porówna wynik z Twoim.</p>
+        <div class="duel-actions">
+          <button class="action" id="duel-share" type="button">Wyślij wyzwanie</button>
+          <button class="duel-secondary" id="duel-replay" type="button">Zagraj nową rundę</button>
+        </div>
+        <label id="duel-link-label" class="duel-link" hidden>
+          Link do wyzwania
+          <input id="duel-link" type="url" readonly>
+        </label>
+        <p id="duel-share-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

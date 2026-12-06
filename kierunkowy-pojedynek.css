@@ -1,0 +1,50 @@
+.duel { max-width: 52rem; padding-block: 2rem 4rem; }
+
+.duel-panel {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 3px solid #ec80aa;
+  border-radius: 1.15rem;
+  background: #fff6fa;
+}
+
+.duel button { font: inherit; font-weight: 750; cursor: pointer; }
+.duel [hidden] { display: none; }
+
+.duel-progress, .duel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.duel-progress { justify-content: space-between; font-weight: 750; }
+.duel-answers { display: grid; gap: .65rem; margin-bottom: 1rem; }
+
+.duel-answers button, .duel-secondary {
+  padding: .7rem 1rem;
+  border: 2px solid var(--navy);
+  border-radius: .7rem;
+  background: #fff;
+  color: var(--navy);
+  text-align: left;
+}
+
+.duel-answers button:disabled, .duel-secondary:disabled { cursor: default; }
+.duel-answers button.correct { border-color: #21744c; background: #e4f6e8; }
+.duel-answers button.incorrect { border-color: #a63654; background: #ffe4ef; }
+
+.duel-hint:not(:empty), .duel-feedback:not(:empty) {
+  padding: .75rem 1rem;
+  border-radius: .65rem;
+  background: #fff;
+}
+
+.duel-final-score { font-size: 2.5rem; font-weight: 800; }
+.duel-link { display: block; margin-top: 1rem; }
+.duel-link input {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid var(--navy);
+  border-radius: .45rem;
+  font: inherit;
+}
