@@ -266,6 +266,9 @@ h2 {
 .topic-grid > .topic:nth-child(2) { border-color: #793dc6; }
 .topic-grid > .topic:nth-child(3) { border-color: #2080f8; }
 
+.topic-grid > .topic-impact { border: 6px solid #26945b; }
+.topic-grid > .topic-duel { border: 6px solid #dc4149; }
+
 .icon {
   display: grid;
   grid-area: 1 / 3;
