@@ -23,7 +23,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   status.textContent = 'Szukam źródeł i sprawdzam twierdzenie…';
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 60000);
+  const timeout = setTimeout(() => controller.abort(), 32000);
 
   try {
     const response = await fetch('/api/weryfikacja', {
@@ -34,6 +34,12 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok) fallback.hidden = false;
     if (!response.headers.get('Content-Type')?.includes('application/json')) {
+      if (response.status === 502 || response.status === 504) {
+        const ray = response.headers.get('CF-Ray');
+        const reference = ray ? ` Identyfikator Cloudflare: ${ray}.` : '';
+        status.textContent = `Brama Cloudflare nie otrzymała poprawnej odpowiedzi z weryfikacji (HTTP ${response.status}).${reference}`;
+        return;
+      }
       status.textContent = response.status === 404 || response.status === 405
         ? `Funkcja weryfikacji jest niedostępna na tym wdrożeniu (HTTP ${response.status}).`
         : `Serwer nie zwrócił wyniku weryfikacji (HTTP ${response.status}).`;
