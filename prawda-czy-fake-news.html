@@ -7,7 +7,7 @@
   <link rel="icon" href="logo-przezroczyste.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=6">
   <link rel="stylesheet" href="weryfikacja.css?v=3">
-  <script src="weryfikacja.js?v=3" defer></script>
+  <script src="weryfikacja.js?v=4" defer></script>
 </head>
 <body>
   <header class="detail-header">
@@ -33,6 +33,7 @@
         <button class="action" type="submit" disabled>Sprawdź informację</button>
       </form>
       <p id="check-status" role="status">Formularz czeka na załadowanie skryptu.</p>
+      <p id="check-fallback" hidden><a href="#sprawdz-u-zrodla">Sprawdź informację samodzielnie u źródła</a></p>
       <section id="check-result" class="check-result" aria-labelledby="check-verdict" hidden>
         <h3 id="check-verdict"></h3>
         <p id="check-explanation"></p>

@@ -5,9 +5,12 @@ const result = document.querySelector('#check-result');
 const sources = document.querySelector('#check-sources');
 const links = document.querySelector('#check-links');
 const button = form.querySelector('button');
+const fallback = document.querySelector('#check-fallback');
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (button.disabled) return;
+  fallback.hidden = true;
   const statement = claim.value.trim();
   result.hidden = true;
 
@@ -20,7 +23,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   status.textContent = 'Szukam źródeł i sprawdzam twierdzenie…';
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 35000);
+  const timeout = setTimeout(() => controller.abort(), 60000);
 
   try {
     const response = await fetch('/api/weryfikacja', {
@@ -29,6 +32,7 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify({ claim: statement }),
       signal: controller.signal
     });
+    if (!response.ok) fallback.hidden = false;
     if (!response.headers.get('Content-Type')?.includes('application/json')) {
       status.textContent = response.status === 404 || response.status === 405
         ? `Funkcja weryfikacji jest niedostępna na tym wdrożeniu (HTTP ${response.status}).`
@@ -56,6 +60,7 @@ form.addEventListener('submit', async event => {
     result.hidden = false;
     status.textContent = 'Ocena gotowa. Porównaj uzasadnienie z podanymi źródłami.';
   } catch {
+    fallback.hidden = false;
     status.textContent = controller.signal.aborted
       ? 'Przekroczono czas oczekiwania na odpowiedź. Spróbuj ponownie.'
       : 'Przeglądarka nie mogła odczytać odpowiedzi serwera weryfikacji.';
